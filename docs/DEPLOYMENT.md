@@ -21,7 +21,7 @@ Never put a key or the database address in the repository, a chat or a screensho
 ## 2. Server
 
 1. In [Render](https://dashboard.render.com), choose **New > Web Service > Public Git Repository** and paste
-   `https://github.com/taneeshpatel/Twiggy_gin`.
+   `https://github.com/taneeshpatel/Twiggy_Ginnie_Final`.
 2. Fill in the form:
 
    | Field | Value |

@@ -36,7 +36,7 @@
 | 32 | Fixes from the technical audit: two approvals counted by the server, limits that outlast a refusal, lint, Python 3.11 | **Done** (branch `claude/project-thread-7d16ka`) |
 | – | After the first live tests: replies, voice, weather, order status, hearts on dishes, prompt injection, Google sign-in | **Done** (pull requests 5 to 12) |
 | – | Final checks: Genie reads whole messages, spelling, favourites, new chat on a tap, closed restaurants, documents | **Done** (pull requests up to 32). The last full AI eval run: 37/40, 0 violations. A sign-in with a real Google account and a real microphone are still to come |
-| 9 | Release | **Live**: [website](https://twiggy-gin.vercel.app) and [MCP server](https://twiggy-ginnie-final.onrender.com/healthz) |
+| 9 | Release | **Live**: [website](https://twiggy-ginnie-final.vercel.app) and [MCP server](https://twiggy-ginnie-final.onrender.com/healthz) |
 
 ## Phase 1 exit check
 

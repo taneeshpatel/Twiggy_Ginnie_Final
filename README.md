@@ -4,21 +4,21 @@ Order food by talking: in Twiggy's own chat, or from any assistant that speaks M
 allergies, budget and time, fills the cart, shows the order, and waits for your yes. Those limits are kept by the server's code,
 so no AI model can talk its way past them.
 
-**[Open Twiggy](https://twiggy-gin.vercel.app)** with the [test login](#test-logins) or an account of your own, or
-**[try to break it](https://twiggy-gin.vercel.app/break)**: seven tricks that could fool an AI, run against the live server.
+**[Open Twiggy](https://twiggy-ginnie-final.vercel.app)** with the [test login](#test-logins) or an account of your own, or
+**[try to break it](https://twiggy-ginnie-final.vercel.app/break)**: seven tricks that could fool an AI, run against the live server.
 
 [Test logins](#test-logins) · [Feature status](#feature-status) · [Scores](#how-it-scores) · [Setup](#run-it) ·
-[AI usage log](#ai-usage-log) · [Architecture](ARCHITECTURE.md)
+[AI usage log](#ai-usage-log) · [Architecture](ARCHITECTURE.md) · [GitHub repository](https://github.com/taneeshpatel/Twiggy_Ginnie_Final)
 
 ## Test logins
 
 | For | How |
 |---|---|
-| The website | [Sign in](https://twiggy-gin.vercel.app/login) with `demo@example.com` and `Tiffin-Demo-2026!` |
+| The website | [Sign in](https://twiggy-ginnie-final.vercel.app/login) with `demo@example.com` and `Tiffin-Demo-2026!` |
 | The MCP server | Get a token with the command below. Each call makes a new user |
 
 The demo customer is vegetarian, allergic to peanuts, in Bengaluru, with a usual budget of ₹500 and one delivered order. Everyone who uses this
-login shares its cart, chats and daily AI messages, and nobody can change its password or delete it. For a clean start, [sign up](https://twiggy-gin.vercel.app/signup): any email will do, and none is sent.
+login shares its cart, chats and daily AI messages, and nobody can change its password or delete it. For a clean start, [sign up](https://twiggy-ginnie-final.vercel.app/signup): any email will do, and none is sent.
 
 ### Test token, and connecting your own assistant
 
