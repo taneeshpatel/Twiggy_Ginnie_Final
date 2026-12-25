@@ -25,7 +25,7 @@ interface GenieState {
 }
 
 /** Matches Tailwind's `md`. */
-export const isWide = () => window.matchMedia('(min-width: 768px)').matches;
+const isWide = () => window.matchMedia('(min-width: 768px)').matches;
 
 export const useGenie = create<GenieState>((set, get) => ({
   docked: false,

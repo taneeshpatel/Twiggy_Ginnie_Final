@@ -145,7 +145,7 @@ ask “where is my order”.
   [tile policy](https://operations.osmfoundation.org/policies/tiles/) suits a demo, not heavy traffic.
 
 - The AI path is tested with scripted models that speak the providers' wire format, and tried by hand on the live site with
-  real Gemini and Groq. The full eval run with them passed 36 of 40 ([EVALS.md](EVALS.md)).
+  real Gemini and Groq. The last full eval run with them passed 37 of 40 ([EVALS.md](EVALS.md)).
 - Dataset v1 has **no biryani in Pune**, so official intent 5 (“10 paneer biryanis”, Pune) can’t be fulfilled there.
   Genie says so instead of substituting silently. The two-approval flow is tested with Hyderabad instead.
 - Intent 6 names “Spice House 7”, which isn’t in the dataset (R007 is Dosa Junction 7). Genie says it can’t find it.

@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, BeforeValidator, Field, StringConstraints, model_validator
 
 from ..domain import leaving, sessions, tokens, users
+from ..domain.context import Context
 from ..errors import TwiggyError
 from ..policy import city_of, diet_of, split_allergies
 from ..schemas import AccessToken, City, Diet, Profile, ProfilePatch
@@ -19,6 +20,7 @@ sign_up_limit = Depends(RateLimit(20, a_day=1_000))
 # Higher, so an automated test suite can create a user per case.
 eval_limit = Depends(RateLimit(120, a_day=5_000))
 password_tries = RateLimit(10)  # per account, wherever the tries come from
+TEST_LOGIN = "demo@example.com"  # its password is in the README
 
 
 class Signup(BaseModel):
@@ -139,9 +141,17 @@ def security(ctx: Ctx, user_id: WebUserId):
         return {"has_password": users.get_user(s, user_id).password_hash is not None, "browsers": sessions.count(s, user_id)}
 
 
+def assert_not_shared(ctx: Context, user_id: str) -> None:
+    """Everyone knows the password of the test login, so nobody may take the account away from the others."""
+    with ctx.db.read() as s:
+        if users.get_user(s, user_id).email == TEST_LOGIN:
+            raise TwiggyError("FORBIDDEN", "This is the test login that everyone shares, so its password and account can’t be changed.", "Create your own account to try this.")
+
+
 @router.put("/me/password")
 def new_password(body: NewPassword, ctx: Ctx, request: Request, user_id: WebUserId):
     """Whoever knew the old password is signed out everywhere, except here."""
+    assert_not_shared(ctx, user_id)
     password_tries.count(ctx.config, f"own {user_id}", password_tries.limit)
     with ctx.db.tx() as s:
         users.change_password(s, user_id, body.current, body.new)
@@ -158,6 +168,7 @@ def sign_out_others(ctx: Ctx, request: Request, user_id: WebUserId):
 
 @router.delete("/me")
 def delete_me(body: Goodbye, ctx: Ctx, response: Response, user_id: WebUserId):
+    assert_not_shared(ctx, user_id)
     password_tries.count(ctx.config, f"own {user_id}", password_tries.limit)
     leaving.delete_account(ctx, user_id, body.password)
     response.delete_cookie(SESSION_COOKIE, path="/")

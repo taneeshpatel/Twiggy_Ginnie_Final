@@ -6,7 +6,7 @@ import { AccountMenu } from '@/components/shell/top-bar';
 import { Wordmark } from '@/components/ui/marks';
 import { useSession } from '@/lib/store/session';
 
-export interface PartnerLink { href: string; label: string; count?: number }
+interface PartnerLink { href: string; label: string; count?: number }
 
 /** Dark bar, so nobody mistakes work for ordering; the side's own pages at the left (on top on a small screen), and the page. */
 export function PartnerShell({ title, sub, action, links = [], children }: { title: string; sub?: string; action?: React.ReactNode; links?: PartnerLink[]; children: React.ReactNode }) {

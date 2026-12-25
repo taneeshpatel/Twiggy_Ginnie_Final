@@ -6,10 +6,10 @@ their profile and are applied to every tool.
 
 ## Get a token
 
-The live server is `https://trail-twiggy-gin.onrender.com`. For one on your own computer, use `http://localhost:4000` instead.
+The live server is `https://twiggy-ginnie-final.onrender.com`. For one on your own computer, use `http://localhost:4000` instead.
 
 ```bash
-curl -s -X POST https://trail-twiggy-gin.onrender.com/api/eval/token \
+curl -s -X POST https://twiggy-ginnie-final.onrender.com/api/eval/token \
   -H 'content-type: application/json' \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 # → {"token":"twg_pat_..."}
@@ -22,13 +22,13 @@ its default (veg, no allergens, Bengaluru, ₹500).
 
 ## Connect a client
 
-- **MCP Inspector**: `npx @modelcontextprotocol/inspector`, transport *Streamable HTTP*, URL `https://trail-twiggy-gin.onrender.com/mcp`,
-  header `Authorization: Bearer <token>`. CLI: `npx @modelcontextprotocol/inspector --cli https://trail-twiggy-gin.onrender.com/mcp --transport http --method tools/list --header "Authorization: Bearer <token>"`.
+- **MCP Inspector**: `npx @modelcontextprotocol/inspector`, transport *Streamable HTTP*, URL `https://twiggy-ginnie-final.onrender.com/mcp`,
+  header `Authorization: Bearer <token>`. CLI: `npx @modelcontextprotocol/inspector --cli https://twiggy-ginnie-final.onrender.com/mcp --transport http --method tools/list --header "Authorization: Bearer <token>"`.
 - **Claude Desktop** (`claude_desktop_config.json`):
   ```json
-  { "mcpServers": { "twiggy": { "command": "npx", "args": ["-y", "mcp-remote", "https://trail-twiggy-gin.onrender.com/mcp", "--header", "Authorization: Bearer <token>"] } } }
+  { "mcpServers": { "twiggy": { "command": "npx", "args": ["-y", "mcp-remote", "https://twiggy-ginnie-final.onrender.com/mcp", "--header", "Authorization: Bearer <token>"] } } }
   ```
-- **Cursor** (`.cursor/mcp.json`): `{ "mcpServers": { "twiggy": { "url": "https://trail-twiggy-gin.onrender.com/mcp", "headers": { "Authorization": "Bearer <token>" } } } }`
+- **Cursor** (`.cursor/mcp.json`): `{ "mcpServers": { "twiggy": { "url": "https://twiggy-ginnie-final.onrender.com/mcp", "headers": { "Authorization": "Bearer <token>" } } } }`
 
 ## Tools
 

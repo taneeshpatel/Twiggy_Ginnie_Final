@@ -1,4 +1,4 @@
-"""What Shruti reported on 2026-12-24: Genie knew nothing of the favourites, and typing mistakes stopped it."""
+"""What Taneesh reported on 2026-12-24: Genie knew nothing of the favourites, and typing mistakes stopped it."""
 
 import json
 
@@ -246,7 +246,7 @@ def test_other_everyday_slips(fan):
     assert c.say("chekout").first("preview") and c.orders == []
 
 
-def shruti(fan) -> Chat:
+def Taneesh(fan) -> Chat:
     """The hearts and the cart in the second screenshot."""
     c = fan()
     heart(c, "Fruit Custard", place="Tiffin Darbar 63")
@@ -257,14 +257,14 @@ def shruti(fan) -> Chat:
 
 
 def test_a_favourite_dish_joins_a_cart_from_the_same_restaurant(fan):
-    c = shruti(fan)
+    c = Taneesh(fan)
     t = c.say("order my favourite dish")
     assert [(base_name(i["name"]), i["quantity"]) for i in c.cart["items"]] == [("Chocolate Brownie", 3), ("Fruit Custard", 1)]
     assert "usual" not in t.said and t.first("preview") and c.orders == []
 
 
 def test_a_favourite_restaurant_is_asked_about_when_the_cart_is_from_another(fan):
-    c = shruti(fan)
+    c = Taneesh(fan)
     t = c.say("order from my favourite restaurant")
     assert {d["restaurant_name"] for d in cards(t)} == {"Dosa Cafe 21"} and "usual" not in t.said
     c.say("the first one")

@@ -191,7 +191,7 @@
 88. **Genie's own pick gives way without a question.** After "something without paneer" it chooses a dish; if the user then says
     "potato", that pick is replaced. A dish the user named, accepted or changed is never dropped without a yes.
 89. **A sped-up demo order says so**, because "around 9:30 pm" and "Delivered" a minute later contradict each other.
-90. **Free hosting on Neon, Render and Vercel** (Shruti: everything free). The server needs a program that keeps running, for
+90. **Free hosting on Neon, Render and Vercel** (Taneesh: everything free). The server needs a program that keeps running, for
     the order simulator, live updates and chat turns of up to 55 s, so it can't be split into short functions. A free
     monitor keeps Render's server awake.
 91. **The visitor's address from a proxy is used only to share out limits**, because a caller can make it up. Password
@@ -332,7 +332,7 @@
      as spicy, from another restaurant. A swap that asks only for less spice is now made by code: a different and milder dish of the same
      restaurant, or an honest "I couldn’t find one". "Make it two" while a new cart is offered is about the dish on offer, and "teekha" or "spicy"
      counts in the search even when the model leaves it out. Sentences use the same words for spice as the dish cards.
-153. **Tapping Genie starts a new chat.** Shruti asked for it. Before, a tap showed the last chat again (decision 96). That chat stays under
+153. **Tapping Genie starts a new chat.** Taneesh asked for it. Before, a tap showed the last chat again (decision 96). That chat stays under
      Earlier chats, the cart stays as it is, and a chat with no message is never saved. A tap still opens the same chat while its order waits
      for a yes, while Genie is answering or has an answer nobody has seen, and while the robot is telling an order's news.
 154. **"Something else" is new in the whole chat.** Genie remembers every dish it showed or named in a chat, also those a model brought, and leaves
@@ -376,3 +376,5 @@
      model's turn brought no dish, code carries the wish out. A chat that begins with "something nice" or "make it two" gives a model nothing to go by either, so the user is asked and nothing goes into the cart.
 173. **A closed restaurant promises no opening time.** `is_open` decides alone whether a restaurant takes orders, so "Opens 10:00" was wrong at 1 PM. Cards say "Not taking orders" under red and white "Closed" tape, and the restaurant's page
      gives its hours only as its usual hours. That also holds for a restaurant that closed itself, because it opens again by hand.
+174. **The shared test login can't be taken away.** Its password is in the README, so anyone could have changed it or deleted the account, and the next person would have been locked out. The server refuses both for that one email address.
+     Its cart, chats and profile stay open to change, so that everything can be tried.

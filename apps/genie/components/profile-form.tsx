@@ -15,7 +15,7 @@ const DIETS: { value: Diet; title: string; body: string; marks: ('veg' | 'egg' |
 const MAX_OTHER = 20;
 const BUDGETS = [300, 500, 800, 1200];
 
-export type ProfileDraft = Pick<Profile, 'diet' | 'allergens' | 'other_allergies' | 'budget_inr' | 'address'>;
+type ProfileDraft = Pick<Profile, 'diet' | 'allergens' | 'other_allergies' | 'budget_inr' | 'address'>;
 
 function Section({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
   return (

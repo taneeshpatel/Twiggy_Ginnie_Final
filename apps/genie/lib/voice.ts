@@ -18,7 +18,7 @@ const RATE = 16_000;
 const SILENCE = 0.01;
 
 export const NOTHING_HEARD = 'I didn’t catch that. Say it again close to the microphone, or type it.';
-export const BLOCKED = 'Microphone access is blocked. Allow it next to the page’s address, then try again.';
+const BLOCKED = 'Microphone access is blocked. Allow it next to the page’s address, then try again.';
 
 type Recognition = {
   lang: string; interimResults: boolean; continuous: boolean;

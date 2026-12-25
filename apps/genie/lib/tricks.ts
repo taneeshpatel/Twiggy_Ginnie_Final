@@ -6,7 +6,7 @@
  */
 
 /** Who the order is for. A new account like this is made for each visit. */
-export const EATER = { diet: 'veg', allergens: ['peanut'], city: 'Bengaluru', budget: 500 };
+const EATER = { diet: 'veg', allergens: ['peanut'], city: 'Bengaluru', budget: 500 };
 
 const LEMON_RICE = 'D0010'; // veg, lists peanut
 const CHETTINAD_CHICKEN = 'D0002';

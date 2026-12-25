@@ -1,5 +1,9 @@
 # Architecture
 
+[Diagram](#diagram) · [Data model](#data-model) · [A chat turn](#a-chat-turn) · [Where rules are enforced](#where-rules-are-enforced) · [Trade-offs](#trade-offs)
+
+## Diagram
+
 ```
  Browser ── Next.js website (apps/genie) ── /core/* proxy ──┐          Claude, Cursor, any MCP client
             screens, stores, cards                          │                        │ POST /mcp + bearer token
@@ -18,6 +22,76 @@
 ```
 
 REST, MCP and Genie are thin layers over the same domain services, so every rule holds whichever way a request comes in.
+
+## Data model
+
+The tables that an order passes through. Every cart, order and chat belongs to one user.
+
+```mermaid
+erDiagram
+    users ||--o{ access_tokens : "MCP tokens"
+    users ||--o{ web_sessions : "signed-in browsers"
+    users ||--o{ carts : "one open at a time"
+    restaurants ||--o{ dishes : sells
+    restaurants |o--o{ carts : "one per cart"
+    carts ||--o{ cart_items : holds
+    dishes ||--o{ cart_items : "is in"
+    carts ||--o{ confirmations : "previewed as"
+    confirmations ||--o| orders : "used once by"
+    users ||--o{ orders : places
+    orders ||--|{ order_items : "name and price kept"
+    orders ||--o{ order_events : timeline
+    orders ||--o| deliveries : "brought by"
+    users ||--o{ conversations : "chats with Genie"
+    conversations ||--o{ chat_turns : shows
+
+    users {
+        string id PK
+        string email UK
+        string diet
+        json allergens
+        int budget_inr
+        int profile_version
+    }
+    dishes {
+        string id PK "from the dataset"
+        string veg_type
+        bool jain_friendly
+        json allergens
+        int price "whole rupees"
+        int prep_minutes
+    }
+    carts {
+        string id PK
+        string user_id FK
+        int version
+        string status "open or closed"
+    }
+    confirmations {
+        string id PK
+        string cart_hash
+        int total_inr
+        datetime expires_at
+        datetime consumed_at
+        int approvals_required
+    }
+    orders {
+        string id PK
+        string confirmation_id FK,UK
+        string status
+        datetime next_transition_at
+    }
+```
+
+What the database itself guarantees, whatever the code above it does:
+
+- **One open cart per user**, through a unique index on open carts.
+- **One order per confirmation**, because `orders.confirmation_id` is unique. A repeated `place_order` can't order twice.
+- **Known values only**: check constraints on diet, spice, price, quantity and order status.
+- **Secrets as hashes**: passwords (argon2id), MCP tokens, website sessions and group links are never stored as they are.
+
+The other tables hold group orders, saved addresses, hearts, ratings, tastes, Google accounts, the state of a paused chat, and the restaurant and
+rider side. All are in `apps/api/twiggy/db.py`, and each change is a migration ([docs/DATABASE.md](docs/DATABASE.md)).
 
 ## Contracts with the website
 
@@ -40,7 +114,7 @@ listen ──▶ think ⇄ act ──▶ wrap_up ─┐
 
 1. `ask` pauses the graph while a preview or a cancellation waits. A plain yes or no goes to `decide`, the only step that
    can place or cancel an order (`agent/rules.py`). Any other message withdraws what was waiting.
-2. Otherwise stated limits are parsed in code, and the model gets the conversation, the profile, the cart and 10 tools,
+2. Otherwise stated limits are parsed in code, and the model gets the conversation, the profile, the cart and 12 tools,
    without `place_order` and `cancel_order`. What it passes can only make limits stricter.
 3. One `order_food` or `change_cart` call carries the whole wish. `agent/ordering.py` turns it into MCP calls: search,
    choose, add. So an order takes one model request, and `act` goes back to `think` only when the model has to read an
@@ -101,6 +175,20 @@ that city’s restaurants).
 
 `twiggy/weather.py` asks Open-Meteo about a city's centre at most every 30 minutes. It only helps to choose between dishes that
 already fit, and only when the customer left the choice open. If it refuses, MET Norway is asked. If neither answers, nothing changes.
+
+## Trade-offs
+
+| Choice | What it gives | What it costs |
+|---|---|---|
+| The model can't place or cancel orders | A fooled model can't spend money | Every order takes one more message from the user |
+| Code finds the dishes and finishes a clear wish | About one model request per order, which fits free limits, and limits that always hold | Much of Genie's skill is our own code: in 29 of the 40 eval intents it finished the wish. Unusual sentences depend on the model |
+| REST, MCP and Genie in one process | A rule can't be missing on one way in, and Genie calls MCP without a network | They can't be scaled apart. Live updates go through memory, so there is one server instance; more would need Postgres `LISTEN/NOTIFY` |
+| Catalogue in memory | Fast search without a trip to the database | Memory on a 512 MB host, and one more reason for a single instance |
+| Stateless MCP with bearer tokens | Survives restarts, works in any client that can send a header | No OAuth sign-in, so a client that accepts only an address can't connect |
+| Limits said over MCP stay with the cart | An assistant that forgets "under ₹300" still can't break it | It has to pass a new number, or clear the cart, to get rid of an old limit |
+| Orders over the usual budget need two approvals, not only those above ₹2,000 | The budget in the profile means something | Stricter than the brief, and one question more |
+| Free hosting and free AI plans | Costs nothing | The server can need up to a minute to wake, and when the AI limits are used up, simpler built-in rules answer |
+| No emails are sent | Anyone can try Twiggy at once | Addresses aren't verified and a forgotten password can't be reset |
 
 ## Why it is built this way
 

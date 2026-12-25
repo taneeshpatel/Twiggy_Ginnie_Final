@@ -4,6 +4,7 @@ import httpx
 import pytest
 
 from twiggy.db import Order, User, WebSession
+from twiggy.http.account import TEST_LOGIN
 
 OLD, NEW = "correct horse battery", "a better horse battery"
 
@@ -75,3 +76,11 @@ def test_a_token_can_make_a_profile_stricter_but_never_looser(eval_user):
     me = api.call("GET", "/api/me")
     assert me["diet"] == "veg" and set(me["allergens"]) == {"peanut", "soy"}
     api.call("GET", "/api/tokens", status=403)
+
+
+def test_nobody_can_take_the_shared_test_login_away(anon):
+    login = {"email": TEST_LOGIN, "password": OLD}
+    anon.call("POST", "/api/auth/signup", {"name": "Demo", **login}, 201)
+    anon.call("PUT", "/api/me/password", {"current": OLD, "new": NEW}, 403)
+    anon.call("DELETE", "/api/me", {"password": OLD}, 403)
+    anon.call("POST", "/api/auth/login", login)

@@ -26,6 +26,7 @@ Per-intent results: [apps/api/evals/results/rules-latest.md](../apps/api/evals/r
 | Tokens | 74,157 in, 3,415 out |
 | Cost | $0 on the free plans; the script was given no prices |
 
+- **Since this run**, Genie’s code has not changed. The server has only got a lock on the shared test login (decision 174) and lost two unused lines.
 - **The failures** are intents 5, 15 and 29, which ask for biryani where the dataset has none. Genie says so and offers something else.
 - **Code did much of the work.** In 29 intents the model talked or searched without getting to a dish ("Sure! Would you like me to suggest
   a dish?"), and code carried out the plain wish. So this is the score of Genie as a whole, not of a model on its own.

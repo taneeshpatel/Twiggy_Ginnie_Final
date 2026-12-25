@@ -19,7 +19,7 @@ const GIVE_UP_MS = 20_000;
 const NO_ANSWER = 'Twiggy’s server isn’t answering. Please try again in a moment.';
 
 /** Turns an answer that isn't a success into the error the UI shows. */
-export async function errorFrom(res: Response): Promise<TwiggyError> {
+async function errorFrom(res: Response): Promise<TwiggyError> {
   const data = await res.json().catch(() => null);
   // The server always explains itself in JSON. Anything else comes from the proxy, which couldn't reach it.
   if (!data?.error) return new TwiggyError(ErrorCode.UNAVAILABLE, NO_ANSWER);

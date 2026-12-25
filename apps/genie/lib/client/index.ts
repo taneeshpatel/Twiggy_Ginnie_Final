@@ -1,6 +1,6 @@
 import { HttpTwiggyClient } from './http';
 
-export type { Usual, Taste, SignupInput, GroupView, GroupLine, GoogleStatus, Security, Weather } from './types';
+export type { Usual, Taste, GroupView, GoogleStatus, Security, Weather } from './types';
 
 const client = new HttpTwiggyClient();
 

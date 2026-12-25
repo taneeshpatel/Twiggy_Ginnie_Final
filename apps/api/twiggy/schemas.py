@@ -1,6 +1,6 @@
 """Request and response shapes. They mirror packages/contracts/src/schemas.ts, which the web app uses."""
 
-from typing import Annotated, Any, Literal, get_args
+from typing import Annotated, Literal, get_args
 
 from pydantic import BaseModel, Field, StringConstraints
 
@@ -17,7 +17,6 @@ RejectReason = Literal["BUSY", "ITEM_OUT", "CLOSING", "KITCHEN_PROBLEM"]
 BlockedReason = Literal["DIET", "ALLERGEN", "RESTAURANT_CLOSED", "SOLD_OUT", "OTHER_CITY", "OVER_BUDGET", "TOO_SLOW"]
 
 ALLERGENS: tuple[str, ...] = get_args(Allergen)
-CUISINES: tuple[str, ...] = get_args(Cuisine)
 
 DishId = Annotated[str, Field(pattern=r"^D\d{4}$")]
 RestaurantId = Annotated[str, Field(pattern=r"^R\d{3}$")]
@@ -599,6 +598,3 @@ class AdminRider(BaseModel):
     vehicle: Vehicle
     is_online: bool
     busy: bool
-
-
-JsonDict = dict[str, Any]

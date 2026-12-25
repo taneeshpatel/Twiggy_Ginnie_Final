@@ -1,4 +1,4 @@
-"""The chats Shruti reported on 2026-12-22 and 2026-12-23, and what went wrong in them."""
+"""The chats Taneesh reported on 2026-12-22 and 2026-12-23, and what went wrong in them."""
 
 import re
 from pathlib import Path
@@ -108,7 +108,7 @@ def test_talk_about_food_is_not_an_order(llm, fake):  # noqa: F811
         assert c.say(text).said == "Really?" and c.cart["items"] == []
 
 
-# ---------- the chat Shruti reported on 2026-12-23 ----------
+# ---------- the chat Taneesh reported on 2026-12-23 ----------
 
 
 @pytest.fixture

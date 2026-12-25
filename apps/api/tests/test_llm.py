@@ -995,7 +995,7 @@ def test_a_dish_named_from_further_down_a_menu_gets_a_card(llm, fake):
 
 
 def test_something_else_is_new_after_what_a_model_showed(llm, fake):
-    """Shruti's chat: "no something else" and "suggest sumething else" brought back what had been on the cards before."""
+    """Taneesh's chat: "no something else" and "suggest sumething else" brought back what had been on the cards before."""
     fake.on(GROQ, lambda _m, n: Call("search_restaurants", {}) if n == 0 else "How about one of these? Which one would you like?")
     c = llm()
     seen = {base_name(d["name"]) for d in c.say("what would you eat if you were me, under 1000?").first("dishes")["dishes"]}

@@ -37,7 +37,7 @@ export function Rating({ value }: { value: number }) {
 }
 
 /** A curry-leaf twig: Twiggy's mark, and Genie's. */
-export function Twig({ className, size = 24 }: { className?: string; size?: number }) {
+function Twig({ className, size = 24 }: { className?: string; size?: number }) {
   return (
     <svg width={(size * 20) / 24} height={size} viewBox="0 0 20 24" aria-hidden className={className}>
       <path d="M10 23V6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" fill="none" />

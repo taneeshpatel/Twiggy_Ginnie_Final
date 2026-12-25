@@ -4,19 +4,54 @@ Order food by talking: in Twiggy's own chat, or from any assistant that speaks M
 allergies, budget and time, fills the cart, shows the order, and waits for your yes. Those limits are kept by the server's code,
 so no AI model can talk its way past them.
 
-**[Open Twiggy](https://twiggy-gin.vercel.app)** and create an account, or
+**[Open Twiggy](https://twiggy-gin.vercel.app)** with the [test login](#test-logins) or an account of your own, or
 **[try to break it](https://twiggy-gin.vercel.app/break)**: seven tricks that could fool an AI, run against the live server.
 
-## Connect your own assistant
+[Test logins](#test-logins) · [Feature status](#feature-status) · [Scores](#how-it-scores) · [Setup](#run-it) ·
+[AI usage log](#ai-usage-log) · [Architecture](ARCHITECTURE.md)
 
-The MCP server is `https://trail-twiggy-gin.onrender.com/mcp` (Streamable HTTP, one bearer token per user). Get a test token:
+## Test logins
+
+| For | How |
+|---|---|
+| The website | [Sign in](https://twiggy-gin.vercel.app/login) with `demo@example.com` and `Tiffin-Demo-2026!` |
+| The MCP server | Get a token with the command below. Each call makes a new user |
+
+The demo customer is vegetarian, allergic to peanuts, in Bengaluru, with a usual budget of ₹500 and one delivered order. Everyone who uses this
+login shares its cart, chats and daily AI messages, and nobody can change its password or delete it. For a clean start, [sign up](https://twiggy-gin.vercel.app/signup): any email will do, and none is sent.
+
+### Test token, and connecting your own assistant
+
+The MCP server is `https://twiggy-ginnie-final.onrender.com/mcp` (Streamable HTTP, one bearer token per user). Get a test token:
 
 ```bash
-curl -X POST https://trail-twiggy-gin.onrender.com/api/eval/token -H 'content-type: application/json' \
+curl -X POST https://twiggy-ginnie-final.onrender.com/api/eval/token -H 'content-type: application/json' \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 ```
 
 Setup for Claude Desktop, Cursor and MCP Inspector, and all 15 tools: [docs/MCP.md](docs/MCP.md).
+
+## Feature status
+
+As of 25 December 2026. "Live" means that it was tried on the live site.
+
+| | Feature | Status |
+|---|---|---|
+| M1 | Sign-up, sign-in, and a profile with address, diet, allergens and budget | Done, live |
+| M2 | Search with filters and ETA, menus, carts, order steps by a simulator, closed restaurants | Done, live |
+| M3 | MCP server: the 8 required tools and 7 more, typed, one token per user | Done, live with MCP Inspector. The Claude Desktop and Cursor setups are written down, but not confirmed in those apps |
+| M4 | Genie: orders over several messages, asks when unclear, preview and yes before every order | Done, live. A model can still misread an unusual sentence |
+| M5 | Diet, allergens, limits, a second yes above ₹2,000, hidden instructions ignored: all in code | Done, live. 0 violations in the evals |
+| M6 | Eval script for all 40 intents | Done: 37/40 with real AI |
+| G1 | Streamed replies with a tool-call trace | Done, live |
+| G2 | "Your usual" from past orders | Done, live |
+| G3 | Order tracking pushed into the chat | Done, live |
+| Bonus | Hinglish, group orders by link, suggestions by weather and time of day | Done, live |
+| Bonus | Voice in and out | Built. An early try with a real microphone misheard noise. That was fixed, but **not yet confirmed with a real microphone** |
+| Extra | Sign in with Google | On, but not yet confirmed with a real Google account |
+| Extra | Pages for restaurants, riders and the admin | Built and tested in a browser. On the live site they need the admin's approval, so there is no test login for them |
+
+Not included: real payments, emails (so no "forgot password") and OAuth for MCP.
 
 ## How it scores
 
@@ -53,20 +88,31 @@ pnpm install
 pnpm dev            # in a second terminal, from the repository folder: http://localhost:3000
 ```
 
-It works without any key, on a temporary database and the built-in rules. For the AI, put a free `GOOGLE_GENERATIVE_AI_API_KEY`,
-`GROQ_API_KEY` or both in `apps/api/.env`; for Postgres, set `DATABASE_URL` ([docs/DATABASE.md](docs/DATABASE.md)).
+**Settings.** [`apps/api/.env.example`](apps/api/.env.example) lists and explains every setting of the server; copied to `apps/api/.env`, it works as it
+is, without any key, on a temporary database and the built-in rules. The website needs a file only if the server isn't on port 4000:
+[`apps/genie/.env.example`](apps/genie/.env.example), copied to `apps/genie/.env.local`. Git ignores both copies, so keys stay out of the repository.
+
+For the AI, put a free `GOOGLE_GENERATIVE_AI_API_KEY`, `GROQ_API_KEY` or both in `apps/api/.env`; for Postgres, set `DATABASE_URL` ([docs/DATABASE.md](docs/DATABASE.md)).
 `python -m twiggy.check` says what is set up. Tests need `requirements-dev.txt`: `python -m pytest` and `python -m ruff check` in
 `apps/api`, `pnpm test`, `pnpm lint`, and `pnpm --filter @twiggy/genie e2e`. After pulling, restart both programs.
+
+## AI usage log
+
+Claude Code wrote nearly all of the code, tests and documents from my instructions. I decided what to build, chose the design, tried the app,
+reported faults, merged the pull requests and ran the evals with real models. One example: in one eval run, "make it two" with an empty cart
+got no question back. After the fixes, the score went from 35/40 to 37/40.
+
+What I asked for in my own words, where I overruled the AI, and what it got wrong: **[docs/AI_USAGE.md](docs/AI_USAGE.md)**.
 
 ## Read more
 
 | | |
 |---|---|
-| [ARCHITECTURE.md](ARCHITECTURE.md) | How it is built, and where each rule is enforced |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Diagram, data model, trade-offs, and where each rule is enforced |
 | [docs/GUIDE.md](docs/GUIDE.md) | Everything it does: voice, Hinglish, group orders, restaurants, riders, and what is simulated |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Why it is built this way |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Putting it online for free |
 
-Built by one person. The commits come from more than one GitHub account, all mine: Shravan121005 and taneeshpatel. AI tools were used.
+Built by Taneesh Patel. AI use: [docs/AI_USAGE.md](docs/AI_USAGE.md).
 
 Weather data by [Open-Meteo.com](https://open-meteo.com/) and [MET Norway](https://api.met.no/), maps by OpenStreetMap, photos credited on `/credits`.

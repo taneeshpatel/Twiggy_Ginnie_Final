@@ -24,7 +24,7 @@ export interface DishGroup {
 
 const byRating = (a: DishCard, b: DishCard) => b.rating - a.rating || a.price_inr - b.price_inr;
 
-export function groupDishes(restaurant: RestaurantCard, dishes: DishCard[]): DishGroup[] {
+function groupDishes(restaurant: RestaurantCard, dishes: DishCard[]): DishGroup[] {
   const groups = new Map<string, DishCard[]>();
   for (const d of dishes) groups.set(baseName(d.name), [...(groups.get(baseName(d.name)) ?? []), d]);
   return [...groups].map(([name, list]) => {
