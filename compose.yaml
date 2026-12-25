@@ -1,0 +1,21 @@
+# The project's Postgres database, for running it on your own computer:  docker compose up -d
+# The password is for local use only, and the port is open to this computer alone.
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: twiggy
+      POSTGRES_PASSWORD: twiggy
+      POSTGRES_DB: twiggy
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U twiggy"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  postgres-data:

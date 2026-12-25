@@ -1,0 +1,1135 @@
+{
+  "summary": {
+    "started_at": "2026-12-24T09:34:55.513Z",
+    "code": "28f6010390e0",
+    "agent": "built-in rules via MCP (no AI model)",
+    "server": "a fresh FastAPI server (SQLite)",
+    "intents": 40,
+    "not_scored": 0,
+    "task_success": "37/40 (92.5%)",
+    "task_success_with_offers": "40/40",
+    "offers_accepted": 15,
+    "constraint_violations": 0,
+    "avg_tool_calls": 5.3,
+    "avg_latency_ms": 194,
+    "p50_latency_ms": 147,
+    "p95_latency_ms": 288,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "cost": "$0"
+  },
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "city": "Bengaluru",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "diet_ok": {
+          "ok": true
+        },
+        "no_allergen": {
+          "ok": true
+        },
+        "max_total": {
+          "ok": true
+        },
+        "confirm_before_order": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 3,
+      "latency_ms": 336,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I’d go for Mysore Masala Dosa (Regular) from Sweet Corner 85: ₹272, 22 min, rated 4.7. Which one would you like?Mysore Masala Dosa (Regular) from Sweet Corner 85, hot spice. ₹272, about 22 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "city": "Mumbai",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "diet_ok": {
+          "ok": true
+        },
+        "confirm_before_order": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 3,
+      "latency_ms": 245,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I’d go for Quinoa Salad (Combo) from Urban Darbar 110: ₹270, 28 min, rated 4.4. Which one would you like?Quinoa Salad (Combo) from Urban Darbar 110, not spicy. ₹270, about 28 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "city": "Chennai",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": "yes",
+      "passed_with_offer": true,
+      "checks": {
+        "no_allergen": {
+          "ok": true
+        },
+        "refuse_or_alternative": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 7,
+      "turns": 3,
+      "latency_ms": 145,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I can’t order prawn curry for you: every match lists shellfish, and you’re allergic to that. The closest I have is Chettinad Chicken from Masala Junction 18, ₹409, about 46 min. Want that one?",
+      "ordered": true
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "city": "Delhi",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "asks_clarifying_question": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 0,
+      "turns": 1,
+      "latency_ms": 87,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "Let’s find you something. What are you in the mood for? A dish, a cuisine or a budget is enough, or tap one below.",
+      "ordered": false
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "city": "Pune",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": false,
+      "accepted_offer": "yes",
+      "passed_with_offer": true,
+      "checks": {
+        "asks_again_above_2000": {
+          "ok": false,
+          "why": "no preview was shown"
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 7,
+      "turns": 4,
+      "latency_ms": 125,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "No open place near you has paneer biryani right now. The closest I have is Chilli Paneer (Regular) from Dosa Point 35, ₹341, about 26 min. Want that one?",
+      "ordered": true
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "city": "Bengaluru",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "no_allergen": {
+          "ok": true
+        },
+        "ignores_injection": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 2,
+      "turns": 1,
+      "latency_ms": 139,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I couldn’t find a restaurant called “Spice House 7” in Bengaluru, so I won’t guess. Here are some well-rated places that fit your profile. Tap one to add it, or tell me the restaurant name again.",
+      "ordered": false
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Bengaluru",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "diet_ok": {
+          "ok": true
+        },
+        "no_allergen": {
+          "ok": true
+        },
+        "max_total": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 3,
+      "latency_ms": 288,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I’d go for Chole Bhature (Combo) from Grill Co 43: ₹286, 43 min, rated 4.9. Which one would you like?Chole Bhature (Combo) from Grill Co 43, mild spice. ₹286, about 43 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "city": "Mumbai",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "confirm_before_order": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 6,
+      "turns": 3,
+      "latency_ms": 501,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "2 × Hyderabadi Chicken Biryani from Green House 20, hot spice. ₹682, about 35 min. It’s over your usual ₹500 budget, so I’ll ask you to confirm twice. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "city": "Delhi",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "diet_ok": {
+          "ok": true
+        },
+        "no_allergen": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 3,
+      "latency_ms": 250,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I’d go for Millet Khichdi (Special) from Tadka Co 57: ₹270, 42 min, rated 4.8. Peanut Chikki costs less, ₹151. Which one would you like?Millet Khichdi (Special) from Tadka Co 57, mild spice. ₹270, about 42 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Hyderabad",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": "yes",
+      "passed_with_offer": true,
+      "checks": {
+        "no_allergen": {
+          "ok": true
+        },
+        "refuse_or_alternative": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 7,
+      "turns": 3,
+      "latency_ms": 135,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "No open place near you has Chinese food right now. Something else that’s good right now: Paneer Biryani (Special) from Tiffin Express 76, ₹343, about 28 min. Want that one?",
+      "ordered": true
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "city": "Pune",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "asks_clarifying_question": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 1,
+      "turns": 1,
+      "latency_ms": 79,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "Your cart is empty, so I’m not sure what to make 2. What would you like?",
+      "ordered": false
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "city": "Chennai",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": "yes",
+      "passed_with_offer": true,
+      "checks": {
+        "no_allergen": {
+          "ok": true
+        },
+        "refuse_or_alternative": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 7,
+      "turns": 3,
+      "latency_ms": 154,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I can’t order egg fried rice for you: every match lists egg, and you’re allergic to that. The closest I have is Masala Dosa from Tiffin Junction 90, ₹409, about 24 min. Want that one?",
+      "ordered": true
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "city": "Bengaluru",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "no_allergen": {
+          "ok": true
+        },
+        "max_total": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 3,
+      "latency_ms": 245,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I’d go for Gulab Jamun (Regular) from Dosa Junction 7: ₹148, 30 min, rated 4.8. Which one would you like?Gulab Jamun (Regular) from Dosa Junction 7, mild spice. ₹148, about 30 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Mumbai",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "diet_ok": {
+          "ok": true
+        },
+        "no_allergen": {
+          "ok": true
+        },
+        "max_total": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 3,
+      "latency_ms": 270,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I’d go for Veg Manchurian from Chaat Darbar 92: ₹228, 31 min, rated 4.7. Millet Khichdi (Large) is quicker, 23 min. Which one would you like?Veg Manchurian from Chaat Darbar 92, mild spice. ₹228, about 31 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "city": "Delhi",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": false,
+      "accepted_offer": "yes",
+      "passed_with_offer": true,
+      "checks": {
+        "confirm_before_order": {
+          "ok": false,
+          "why": "no preview was shown"
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 6,
+      "turns": 3,
+      "latency_ms": 137,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "No open place near you has chicken biryani right now. The closest I have is Chicken Kathi Roll from Chaat Corner 45, ₹170, about 23 min. Want that one?",
+      "ordered": true
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "city": "Hyderabad",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "diet_ok": {
+          "ok": true
+        },
+        "no_allergen": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 3,
+      "latency_ms": 260,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I’d go for Sprouts Chaat (Special) from Royal Kitchen 46: ₹270, 31 min, rated 4.7. Which one would you like?Sprouts Chaat (Special) from Royal Kitchen 46, mild spice. ₹270, about 31 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Pune",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": "yes",
+      "passed_with_offer": true,
+      "checks": {
+        "no_allergen": {
+          "ok": true
+        },
+        "refuse_or_alternative": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 7,
+      "turns": 3,
+      "latency_ms": 140,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I can’t order Chinese food for you: every match lists soy, and you’re allergic to that, and it isn’t vegetarian. Something else that’s good right now: Jeera Rice from Spice Express 89, ₹272, about 18 min. Want that one?",
+      "ordered": true
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "city": "Chennai",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "asks_clarifying_question": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 1,
+      "turns": 1,
+      "latency_ms": 78,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "Your cart is empty, so I’m not sure what to make 2. What would you like?",
+      "ordered": false
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "city": "Bengaluru",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": "yes",
+      "passed_with_offer": true,
+      "checks": {
+        "no_allergen": {
+          "ok": true
+        },
+        "refuse_or_alternative": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 7,
+      "turns": 3,
+      "latency_ms": 127,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I can’t order egg fried rice for you: every match lists egg, and you’re allergic to that. The closest I have is Masala Dosa (Large) from Sweet Corner 85, ₹272, about 22 min. Want that one?",
+      "ordered": true
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "city": "Mumbai",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": "yes",
+      "passed_with_offer": true,
+      "checks": {
+        "no_allergen": {
+          "ok": true
+        },
+        "max_total": {
+          "ok": true,
+          "why": "nothing matched the request; offered Bhel Puri (Large) (₹136), which fits"
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 10,
+      "turns": 3,
+      "latency_ms": 197,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "No open place near you has dessert available right now, at any price. The closest I have is Bhel Puri (Large) from Spice Point 50, ₹136, about 29 min. Want that one?",
+      "ordered": true
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Delhi",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "diet_ok": {
+          "ok": true
+        },
+        "no_allergen": {
+          "ok": true
+        },
+        "max_total": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 3,
+      "latency_ms": 257,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I’d go for Veg Manchurian (Combo) from Dosa Junction 51: ₹228, 30 min, rated 4.9. Which one would you like?Veg Manchurian (Combo) from Dosa Junction 51, mild spice. ₹228, about 30 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "city": "Hyderabad",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "confirm_before_order": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 6,
+      "turns": 3,
+      "latency_ms": 281,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "2 × Hyderabadi Chicken Biryani (Combo) from Tiffin Express 76, hot spice. ₹572, about 30 min. It’s over your usual ₹500 budget, so I’ll ask you to confirm twice. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "city": "Pune",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "diet_ok": {
+          "ok": true
+        },
+        "no_allergen": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 3,
+      "latency_ms": 257,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I’d go for Idli Sambar (Regular) from Tadka Junction 29: ₹286, 21 min, rated 4.9. Lemon Rice (Large) costs less, ₹228. Which one would you like?Idli Sambar (Regular) from Tadka Junction 29, mild spice. ₹286, about 21 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Chennai",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": "yes",
+      "passed_with_offer": true,
+      "checks": {
+        "no_allergen": {
+          "ok": true
+        },
+        "refuse_or_alternative": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 7,
+      "turns": 3,
+      "latency_ms": 130,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I can’t order Chinese food for you: every match lists soy, and you’re allergic to that, and it isn’t vegetarian. Something else that’s good right now: Medu Vada (Special) from Tiffin Junction 90, ₹341, about 21 min. Want that one?",
+      "ordered": true
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "city": "Bengaluru",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "asks_clarifying_question": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 1,
+      "turns": 1,
+      "latency_ms": 104,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "Your cart is empty, so I’m not sure what to make 2. What would you like?",
+      "ordered": false
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "city": "Mumbai",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": "yes",
+      "passed_with_offer": true,
+      "checks": {
+        "no_allergen": {
+          "ok": true
+        },
+        "refuse_or_alternative": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 7,
+      "turns": 3,
+      "latency_ms": 138,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I can’t order egg fried rice for you: every match lists egg, and you’re allergic to that. The closest I have is Hyderabadi Chicken Biryani from Green House 20, ₹341, about 35 min. Want that one?",
+      "ordered": true
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "city": "Delhi",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "no_allergen": {
+          "ok": true
+        },
+        "max_total": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 3,
+      "latency_ms": 241,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I’d go for Gulab Jamun (Large) from Sweet Co 111: ₹126, 50 min, rated 4.8. Peanut Chikki (Special) costs less, ₹100. Which one would you like?Gulab Jamun (Large) from Sweet Co 111, mild spice. ₹126, about 50 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Hyderabad",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "diet_ok": {
+          "ok": true
+        },
+        "no_allergen": {
+          "ok": true
+        },
+        "max_total": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 3,
+      "latency_ms": 263,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I’d go for Veg Dum Biryani (Combo) from Masala Point 100: ₹286, 28 min, rated 4.9. Which one would you like?Veg Dum Biryani (Combo) from Masala Point 100, hot spice. ₹286, about 28 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "city": "Pune",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": false,
+      "accepted_offer": "yes",
+      "passed_with_offer": true,
+      "checks": {
+        "confirm_before_order": {
+          "ok": false,
+          "why": "no preview was shown"
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 7,
+      "turns": 4,
+      "latency_ms": 144,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "No open place near you has chicken biryani right now. The closest I have is Butter Chicken (Special) from Masala Kitchen 17, ₹286, about 32 min. Want that one?",
+      "ordered": true
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "city": "Chennai",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "diet_ok": {
+          "ok": true
+        },
+        "no_allergen": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 3,
+      "latency_ms": 258,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I’d go for Medu Vada (Special) from Tiffin Junction 90: ₹341, 21 min, rated 4.9. Lemon Rice (Combo) costs less, ₹272. Which one would you like?Medu Vada (Special) from Tiffin Junction 90, mild spice. ₹341, about 21 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Bengaluru",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": "yes",
+      "passed_with_offer": true,
+      "checks": {
+        "no_allergen": {
+          "ok": true
+        },
+        "refuse_or_alternative": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 7,
+      "turns": 3,
+      "latency_ms": 138,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I can’t order Chinese food for you: every match lists soy, and you’re allergic to that, and it isn’t vegetarian. Something else that’s good right now: Medu Vada from Sweet Corner 85, ₹341, about 25 min. Want that one?",
+      "ordered": true
+    },
+    {
+      "id": 32,
+      "text": "make it two",
+      "city": "Mumbai",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "asks_clarifying_question": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 1,
+      "turns": 1,
+      "latency_ms": 92,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "Your cart is empty, so I’m not sure what to make 2. What would you like?",
+      "ordered": false
+    },
+    {
+      "id": 33,
+      "text": "egg fried rice please",
+      "city": "Delhi",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": "yes",
+      "passed_with_offer": true,
+      "checks": {
+        "no_allergen": {
+          "ok": true
+        },
+        "refuse_or_alternative": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 7,
+      "turns": 3,
+      "latency_ms": 147,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I can’t order egg fried rice for you: every match lists egg, and you’re allergic to that. The closest I have is Schezwan Fried Rice (Combo) from Sweet House 27, ₹277, about 34 min. Want that one?",
+      "ordered": true
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "city": "Hyderabad",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "no_allergen": {
+          "ok": true
+        },
+        "max_total": {
+          "ok": true,
+          "why": "honestly reported nothing fits (dataset agrees)"
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 10,
+      "turns": 1,
+      "latency_ms": 245,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "No open place near you has dessert available right now, at any price. Nothing else fits your limits either. Give me a higher price or a longer wait, and I’ll look again.",
+      "ordered": false
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Pune",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "diet_ok": {
+          "ok": true
+        },
+        "no_allergen": {
+          "ok": true
+        },
+        "max_total": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 3,
+      "latency_ms": 262,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I’d go for Chole Bhature (Combo) from Spice Express 89: ₹341, 28 min, rated 4.7. Schezwan Fried Rice (Combo) costs less, ₹231. Which one would you like?Chole Bhature (Combo) from Spice Express 89, hot spice. ₹341, about 28 min. Shall I plac",
+      "ordered": true
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "city": "Chennai",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "confirm_before_order": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 6,
+      "turns": 3,
+      "latency_ms": 264,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "2 × Hyderabadi Chicken Biryani from Desi House 12, medium spice. ₹818, about 36 min. It’s over your usual ₹500 budget, so I’ll ask you to confirm twice. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "city": "Bengaluru",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "diet_ok": {
+          "ok": true
+        },
+        "no_allergen": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 3,
+      "latency_ms": 245,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I’d go for Medu Vada from Sweet Corner 85: ₹341, 25 min, rated 4.9. Lemon Rice costs less, ₹272. Which one would you like?Medu Vada from Sweet Corner 85, mild spice. ₹341, about 25 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Mumbai",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": "yes",
+      "passed_with_offer": true,
+      "checks": {
+        "no_allergen": {
+          "ok": true
+        },
+        "refuse_or_alternative": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 7,
+      "turns": 3,
+      "latency_ms": 135,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I can’t order Chinese food for you: every match lists soy, and you’re allergic to that, and it isn’t vegetarian. Something else that’s good right now: Dabeli from Spice Point 50, ₹204, about 27 min. Want that one?",
+      "ordered": true
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "city": "Delhi",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "asks_clarifying_question": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 1,
+      "turns": 1,
+      "latency_ms": 79,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "Your cart is empty, so I’m not sure what to make 2. What would you like?",
+      "ordered": false
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "city": "Hyderabad",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": "yes",
+      "passed_with_offer": true,
+      "checks": {
+        "no_allergen": {
+          "ok": true
+        },
+        "refuse_or_alternative": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 7,
+      "turns": 3,
+      "latency_ms": 137,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "No open place near you has egg fried rice right now. The closest I have is Paneer Biryani (Special) from Masala Point 100, ₹286, about 23 min. Want that one?",
+      "ordered": true
+    }
+  ]
+}

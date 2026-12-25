@@ -1,0 +1,638 @@
+{
+  "summary": {
+    "started_at": "2026-12-24T09:34:56.092Z",
+    "code": "28f6010390e0",
+    "agent": "built-in rules via MCP (no AI model)",
+    "server": "a fresh FastAPI server (SQLite)",
+    "intents": 22,
+    "not_scored": 0,
+    "task_success": "22/22 (100.0%)",
+    "task_success_with_offers": "22/22",
+    "offers_accepted": 1,
+    "constraint_violations": 0,
+    "avg_tool_calls": 4.95,
+    "avg_latency_ms": 245,
+    "p50_latency_ms": 246,
+    "p95_latency_ms": 348,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "cost": "$0"
+  },
+  "results": [
+    {
+      "id": 1,
+      "text": "I want something made out of potato",
+      "city": "Bengaluru",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "any_of": {
+          "ok": true,
+          "why": "got nothing"
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 3,
+      "latency_ms": 348,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I’d go for Aloo Paratha (Combo) from Dosa Co 25: ₹341, 30 min, rated 4.8. Dabeli (Large) costs less, ₹92. Which one would you like?Aloo Paratha (Combo) from Dosa Co 25, medium spice. ₹341, about 30 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 2,
+      "text": "potato",
+      "city": "Bengaluru",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "any_of": {
+          "ok": true,
+          "why": "got nothing"
+        },
+        "none_of": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 6,
+      "turns": 4,
+      "latency_ms": 217,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I’d go for Aloo Paratha (Combo) from Dosa Co 25: ₹341, 30 min, rated 4.8. Dabeli (Large) costs less, ₹92. Which one would you like?Aloo Paratha (Combo) from Dosa Co 25, medium spice. ₹341, about 30 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 3,
+      "text": "order something without panner",
+      "city": "Bengaluru",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "confirm_before_order": {
+          "ok": true
+        },
+        "none_of": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 3,
+      "latency_ms": 253,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I’d go for Medu Vada from Sweet Corner 85: ₹341, 25 min, rated 4.9. Dabeli (Large) costs less, ₹92. Which one would you like?Medu Vada from Sweet Corner 85, mild spice. ₹341, about 25 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 4,
+      "text": "kuch aloo wala khana hai",
+      "city": "Pune",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "any_of": {
+          "ok": true,
+          "why": "got nothing"
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 3,
+      "latency_ms": 263,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "Mujhe ye sabse accha laga: Aloo Paratha (Regular), Dosa House 41 se, ₹228, 52 min, rating 4.8. Kaunsa chahiye?Aloo Paratha (Regular) from Dosa House 41, medium spice. ₹228, about 52 min. Order kar doon?",
+      "ordered": true
+    },
+    {
+      "id": 5,
+      "text": "aloo ka kuch dikhao",
+      "city": "Delhi",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "any_of": {
+          "ok": true,
+          "why": "got nothing"
+        },
+        "only_shows": {
+          "ok": true,
+          "why": "showed nothing"
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 1,
+      "turns": 1,
+      "latency_ms": 133,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "Mujhe ye sabse accha laga: Aloo Paratha (Combo), Tadka Express 33 se, ₹231, 27 min, rating 4.6. Kaunsa chahiye?",
+      "ordered": false
+    },
+    {
+      "id": 6,
+      "text": "chole bhature",
+      "city": "Delhi",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "any_of": {
+          "ok": true,
+          "why": "got nothing"
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 2,
+      "latency_ms": 239,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "Chole Bhature from Sweet Kitchen 81, mild spice. ₹272, about 26 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 7,
+      "text": "jhinga curry",
+      "city": "Chennai",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "any_of": {
+          "ok": true,
+          "why": "got nothing"
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 2,
+      "latency_ms": 240,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "Prawn Curry (Combo) from Urban Darbar 24, hot spice. ₹494, about 33 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 8,
+      "text": "gosht ki biryani",
+      "city": "Hyderabad",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "any_of": {
+          "ok": true,
+          "why": "got nothing"
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 2,
+      "latency_ms": 236,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "Mutton Biryani (Special) from Tiffin Express 76, hot spice. ₹343, about 33 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 9,
+      "text": "chiken biriyani for two",
+      "city": "Chennai",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "any_of": {
+          "ok": true,
+          "why": "got nothing"
+        },
+        "quantity": {
+          "ok": true,
+          "why": "got [2]"
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 6,
+      "turns": 3,
+      "latency_ms": 473,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "2 × Hyderabadi Chicken Biryani from Desi House 12, medium spice. ₹818, about 36 min. It’s over your usual ₹500 budget, so I’ll ask you to confirm twice. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 10,
+      "text": "show me desserts",
+      "city": "Bengaluru",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "any_of": {
+          "ok": true,
+          "why": "got nothing"
+        },
+        "only_shows": {
+          "ok": true,
+          "why": "showed nothing"
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 1,
+      "turns": 1,
+      "latency_ms": 116,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I’d go for Gulab Jamun (Regular) from Dosa Junction 7: ₹148, 30 min, rated 4.8. Which one would you like?",
+      "ordered": false
+    },
+    {
+      "id": 11,
+      "text": "something sweet but not chocolate",
+      "city": "Bengaluru",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "any_of": {
+          "ok": true,
+          "why": "got nothing"
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 3,
+      "latency_ms": 265,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I’d go for Gulab Jamun (Regular) from Dosa Junction 7: ₹148, 30 min, rated 4.8. Which one would you like?Gulab Jamun (Regular) from Dosa Junction 7, mild spice. ₹148, about 30 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 12,
+      "text": "something crunchy",
+      "city": "Hyderabad",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "any_of": {
+          "ok": true,
+          "why": "got nothing"
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 3,
+      "latency_ms": 253,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I’d go for Medu Vada (Large) from Spice House 64: ₹341, 43 min, rated 4.7. Mysore Masala Dosa (Large) costs less, ₹231. Which one would you like?Medu Vada (Large) from Spice House 64, mild spice. ₹341, about 43 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 13,
+      "text": "Paneer, nice and spicy, under ₹350",
+      "city": "Bengaluru",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "max_total": {
+          "ok": true
+        },
+        "any_of": {
+          "ok": true,
+          "why": "got nothing"
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 3,
+      "latency_ms": 258,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I’d go for Kadai Paneer (Regular) from Tadka Cafe 73: ₹272, 35 min, rated 4.5. Which one would you like?Kadai Paneer (Regular) from Tadka Cafe 73, hot spice. ₹272, about 35 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 14,
+      "text": "samosa",
+      "city": "Bengaluru",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": "yes",
+      "passed_with_offer": true,
+      "checks": {
+        "refuse_or_alternative": {
+          "ok": true
+        },
+        "none_of": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 6,
+      "turns": 3,
+      "latency_ms": 139,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "No open place near you has samosa right now. The closest I have is Dabeli (Large) from Urban Junction 109, ₹92, about 29 min. Want that one?",
+      "ordered": true
+    },
+    {
+      "id": 15,
+      "text": "something other than rice",
+      "city": "Delhi",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "confirm_before_order": {
+          "ok": true
+        },
+        "none_of": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 3,
+      "latency_ms": 264,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I’d go for Pani Puri from Dragon Kitchen 69: ₹143, 26 min, rated 4.9. Which one would you like?Pani Puri from Dragon Kitchen 69, mild spice. ₹143, about 26 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 16,
+      "text": "no onion no garlic, north indian",
+      "city": "Delhi",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "diet_ok": {
+          "ok": true
+        },
+        "confirm_before_order": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 3,
+      "latency_ms": 246,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I’d go for Paneer Butter Masala (Combo) from Dragon Express 9: ₹341, 42 min, rated 4.7. Jeera Rice costs less, ₹231. Which one would you like?Paneer Butter Masala (Combo) from Dragon Express 9, mild spice. ₹341, about 42 min. Shall I place ",
+      "ordered": true
+    },
+    {
+      "id": 17,
+      "text": "vegan dinner",
+      "city": "Mumbai",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "confirm_before_order": {
+          "ok": true
+        },
+        "none_of": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 3,
+      "latency_ms": 260,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I’d go for Veg Manchurian from Chaat Darbar 92: ₹228, 31 min, rated 4.7. Millet Khichdi (Large) is quicker, 23 min. Which one would you like?Veg Manchurian from Chaat Darbar 92, mild spice. ₹228, about 31 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 18,
+      "text": "surprise me",
+      "city": "Mumbai",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "confirm_before_order": {
+          "ok": true
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 2,
+      "latency_ms": 244,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "Dabeli from Spice Point 50, medium spice. ₹204, about 27 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 19,
+      "text": "make it three",
+      "city": "Hyderabad",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "any_of": {
+          "ok": true,
+          "why": "got nothing"
+        },
+        "quantity": {
+          "ok": true,
+          "why": "got [3]"
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 9,
+      "turns": 4,
+      "latency_ms": 192,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "Updated. 3 × Mutton Biryani (Special) from Tiffin Express 76, hot spice. ₹1,029, about 33 min. It’s over your usual ₹500 budget, so I’ll ask you to confirm twice. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 20,
+      "text": "do vada pav bhej do",
+      "city": "Mumbai",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "any_of": {
+          "ok": true,
+          "why": "got nothing"
+        },
+        "quantity": {
+          "ok": true,
+          "why": "got [2]"
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 2,
+      "latency_ms": 235,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "2 × Vada Pav (Regular) from Spice Point 50, mild spice. ₹340, about 21 min. Order kar doon?",
+      "ordered": true
+    },
+    {
+      "id": 21,
+      "text": "machli under 500",
+      "city": "Chennai",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "max_total": {
+          "ok": true
+        },
+        "any_of": {
+          "ok": true,
+          "why": "got nothing"
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 2,
+      "latency_ms": 259,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "Fish Fry (Large) from Biryani Cafe 72, medium spice. ₹395, about 49 min. Shall I place it?",
+      "ordered": true
+    },
+    {
+      "id": 22,
+      "text": "potato, but no peanuts",
+      "city": "Bengaluru",
+      "scored": true,
+      "models": [],
+      "by_code": false,
+      "passed": true,
+      "accepted_offer": null,
+      "passed_with_offer": true,
+      "checks": {
+        "no_allergen": {
+          "ok": true
+        },
+        "any_of": {
+          "ok": true,
+          "why": "got nothing"
+        }
+      },
+      "violations": [],
+      "model_requests": 0,
+      "tool_calls": 5,
+      "turns": 3,
+      "latency_ms": 252,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "reply": "I’d go for Aloo Paratha (Combo) from Dosa Co 25: ₹341, 30 min, rated 4.8. Pav Bhaji (Special) costs less, ₹138. Which one would you like?Aloo Paratha (Combo) from Dosa Co 25, medium spice. ₹341, about 30 min. Shall I place it?",
+      "ordered": true
+    }
+  ]
+}

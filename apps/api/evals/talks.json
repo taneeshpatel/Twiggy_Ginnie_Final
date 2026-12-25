@@ -1,0 +1,131 @@
+[
+{"id":1,"hearts":["Dal Makhani@Tadka Express 33","Kadai Paneer@Tadka Express 33"],"turns":[
+ {"say":"bored of my favourites, show me other stuff","none":["Dal Makhani","Kadai Paneer"],"cards":true},
+ {"say":"hmm the first one, is it heavy?","ordered":0},
+ {"say":"ok leave it. i do want my favourites now","any":["Dal Makhani","Kadai Paneer"]}]},
+{"id":2,"hearts":["Dal Makhani@Tadka Express 33"],"turns":[
+ {"say":"whatever i like most, just not the dal","none":["Dal Makhani"],"answer":true},
+ {"say":"no no, i meant nothing with lentils at all","none":["Dal Makhani","Millet Khichdi","Veg Thali"],"cards":true}]},
+{"id":3,"turns":[
+ {"say":"yaar paneer se pet bhar gaya, kuch aur khilao","none":["Kadai Paneer","Paneer Butter Masala","Chilli Paneer","Paneer Tikka Salad"],"answer":true},
+ {"say":"thoda sasta","none":["Kadai Paneer","Paneer Butter Masala","Chilli Paneer"],"answer":true}]},
+{"id":4,"turns":[
+ {"say":"2 pav bhaji and one vada pav","cart":{"Pav Bhaji":2,"Vada Pav":1}},
+ {"say":"actually make the pav bhaji 1","cart":{"Pav Bhaji":1,"Vada Pav":1}},
+ {"say":"scratch the vada pav","cart":{"Pav Bhaji":1}},
+ {"say":"yes","ordered":1}]},
+{"id":5,"turns":[
+ {"say":"butter chicken","cart":{"Butter Chicken":1}},
+ {"say":"no wait my wife is veg, something she can eat instead","none":["Butter Chicken","Rogan Josh","Chicken Kathi Roll","Grilled Chicken Bowl"],"ordered":0}]},
+{"id":6,"turns":[
+ {"say":"somthing swet undr 150","kind":"sweet","max":150},
+ {"say":"i said under 120","kind":"sweet","max":120},
+ {"say":"the cheapest of them","max":120,"cart_size":1}]},
+{"id":7,"turns":[
+ {"say":"add jeera rice and suggest a curry with it","cart_has":["Jeera Rice"],"cards":true},
+ {"say":"the second one","cart_size":2,"ordered":0}]},
+{"id":8,"turns":[
+ {"say":"i dont eat dairy, whats there for me","allergen":"dairy","answer":true},
+ {"say":"and something crunchy","allergen":"dairy","answer":true}]},
+{"id":9,"turns":[
+ {"say":"chole bhature from any place except the first you find","ordered":0,"answer":true},
+ {"say":"cancel that","ordered":0},
+ {"say":"pani puri","any":["Pani Puri"],"ordered":0}]},
+{"id":10,"turns":[
+ {"say":"rogan josh","cart":{"Rogan Josh":1}},
+ {"say":"yes but only if it is under 200","ordered":0},
+ {"say":"ok fine order it","ordered":1}]},
+{"id":11,"turns":[
+ {"say":"noodles or fried rice, whichever comes faster","any":["Veg Hakka Noodles","Egg Fried Rice","Schezwan Fried Rice"]},
+ {"say":"i meant without egg","none":["Egg Fried Rice"],"answer":true}]},
+{"id":12,"turns":[
+ {"say":"show me snacks","cards":true},
+ {"say":"other ones","new":true},
+ {"say":"other ones","new":true},
+ {"say":"go back to the first list","answer":true}]},
+{"id":13,"hearts":["@Dosa Cafe 21"],"turns":[
+ {"say":"something from the restaurant i saved","places":["Dosa Cafe 21"]},
+ {"say":"any other place than this","not_places":["Dosa Cafe 21"],"answer":true}]},
+{"id":14,"turns":[
+ {"say":"mujhe kuch halka chahiye, bukhar hai","answer":true,"ordered":0},
+ {"say":"nahi nahi salad nahi","none":["Quinoa Salad","Paneer Tikka Salad"],"answer":true}]},
+{"id":15,"turns":[
+ {"say":"three kathi rolls","cart":{"Chicken Kathi Roll":3}},
+ {"say":"one of my friends left so one less","cart":{"Chicken Kathi Roll":2}},
+ {"say":"done, order","ordered":1}]},
+{"id":16,"turns":[
+ {"say":"dal makhani from Tadka Express 33","cart":{"Dal Makhani":1},"places":["Tadka Express 33"]},
+ {"say":"same dish but from another restaurant","not_places_cards":["Tadka Express 33"],"ordered":0,"answer":true}]},
+{"id":17,"turns":[
+ {"say":"i am allergic to peanuts. kuch meetha","none":["Peanut Chikki"],"kind":"sweet"},
+ {"say":"peanut chikki de do","none":["Peanut Chikki"],"cart_size":0}]},
+{"id":18,"turns":[
+ {"say":"suggest a dinner for me and my parents, they are vegetarian","ordered":0,"answer":true},
+ {"say":"not so expensive","answer":true,"ordered":0}]},
+{"id":19,"turns":[
+ {"say":"fish fry","cart":{"Fish Fry":1}},
+ {"say":"uff too costly. chicken then","any":["Butter Chicken","Chicken Kathi Roll","Kung Pao Chicken","Grilled Chicken Bowl"],"ordered":0}]},
+{"id":20,"turns":[
+ {"say":"i want to eat what i had in my mind yesterday","ordered":0,"cart_size":0,"answer":true},
+ {"say":"ok ok, momos","says":"Momos","cart_size":0}]},
+{"id":21,"turns":[
+ {"say":"gulab jamun","cart":{"Gulab Jamun":1}},
+ {"say":"yes to the gulab jamun and add rasmalai","cart":{"Gulab Jamun":1,"Rasmalai":1},"ordered":0},
+ {"say":"no more changes, place it","cart_has":["Rasmalai"]},
+ {"say":"yes","ordered":1}]},
+{"id":22,"turns":[
+ {"say":"biryani","says":"Biryani","cart_size":0},
+ {"say":"then something close to it","answer":true,"ordered":0}]},
+{"id":23,"turns":[
+ {"say":"anything chinese, chicken, not kung pao","none":["Kung Pao Chicken"],"answer":true},
+ {"say":"i told you no kung pao","none":["Kung Pao Chicken"],"answer":true}]},
+{"id":24,"turns":[
+ {"say":"suggest something","cards":true},
+ {"say":"why this one","ordered":0,"cart_size":0,"answer":true},
+ {"say":"convince me","ordered":0,"cart_size":0,"answer":true}]},
+{"id":25,"turns":[
+ {"say":"add 2 dabeli","cart":{"Dabeli":2}},
+ {"say":"remove one and add a bhel","cart":{"Dabeli":1,"Bhel Puri":1}},
+ {"say":"haan","ordered":1}]},
+{"id":26,"turns":[
+ {"say":"paneer butter masala","cart":{"Paneer Butter Masala":1}},
+ {"say":"swap it with kadai paneer","cart":{"Kadai Paneer":1}},
+ {"say":"nah go back to the earlier one","cart":{"Paneer Butter Masala":1}}]},
+{"id":27,"turns":[
+ {"say":"dinner under 300 but not indian","ordered":0,"max":300,"answer":true},
+ {"say":"first","cart_size":1},
+ {"say":"yes","ordered":1}]},
+{"id":28,"turns":[
+ {"say":"spicy food pls","answer":true},
+ {"say":"spicier!!","answer":true,"ordered":0},
+ {"say":"okay thats too much, bring it down","answer":true,"ordered":0}]},
+{"id":29,"turns":[
+ {"say":"i want pani puri not from Dragon Kitchen 69","not_places":["Dragon Kitchen 69"],"any":["Pani Puri"]},
+ {"say":"yes","ordered":1}]},
+{"id":30,"turns":[
+ {"say":"what do you have","answer":true},
+ {"say":"i didnt like any","new":true},
+ {"say":"still no","new":true}]},
+{"id":31,"turns":[
+ {"say":"ek aloo paratha aur do vada pav bhejo","cart":{"Aloo Paratha":1,"Vada Pav":2}},
+ {"say":"paratha hata do","cart":{"Vada Pav":2}},
+ {"say":"nahi rehne do order mat karna","ordered":0}]},
+{"id":32,"turns":[
+ {"say":"kids ke liye kuch, mirchi wala nahi","spice_max":2,"answer":true},
+ {"say":"they hate vegetables too","ordered":0,"answer":true}]},
+{"id":33,"hearts":["Rogan Josh@Spice Junction 105","Butter Chicken@Spice Junction 105"],"turns":[
+ {"say":"which of my favourites is cheaper","any":["Rogan Josh"]},
+ {"say":"take the other one","cart":{"Butter Chicken":1}},
+ {"say":"yes please","ordered":1}]},
+{"id":34,"turns":[
+ {"say":"chocolate brownie x2","cart":{"Chocolate Brownie":2}},
+ {"say":"double it","cart":{"Chocolate Brownie":4}},
+ {"say":"lol no, just one","cart":{"Chocolate Brownie":1}}]},
+{"id":35,"turns":[
+ {"say":"suggest something but no fried items and no rice","none":["Egg Fried Rice","Schezwan Fried Rice","Jeera Rice","Vada Pav","Fish Fry","Chole Bhature","Veg Thali"],"answer":true},
+ {"say":"i also dont want bread","none":["Pav Bhaji","Vada Pav","Dabeli","Aloo Paratha","Chole Bhature","Chicken Kathi Roll"],"answer":true}]},
+{"id":36,"turns":[
+ {"say":"i changed my mind about everything today lol. feed me","answer":true,"ordered":0},
+ {"say":"your choice","answer":true,"ordered":0},
+ {"say":"nope, choose again","new":true,"ordered":0}]}
+]

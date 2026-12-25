@@ -1,0 +1,9 @@
+# Mistakes, not taste: unused names, code that can't run, traps such as a list as a default. Run with: python -m ruff check
+target-version = "py311"  # the oldest Python in README.md, so newer syntax is caught here
+
+[lint]
+select = ["E4", "E7", "E9", "F", "B", "W"]
+ignore = [
+    "E731",  # a small lambda with a name is fine
+    "B905",  # zip() here always gets lists of one length
+]

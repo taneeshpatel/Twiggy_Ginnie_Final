@@ -1,0 +1,53 @@
+/** Typed error codes shared by REST, MCP and the UI. */
+export const ErrorCode = {
+  UNAUTHENTICATED: 'UNAUTHENTICATED',
+  FORBIDDEN: 'FORBIDDEN',
+  NOT_FOUND: 'NOT_FOUND',
+  VALIDATION: 'VALIDATION',
+  DIET_VIOLATION: 'DIET_VIOLATION',
+  ALLERGEN_VIOLATION: 'ALLERGEN_VIOLATION',
+  RESTAURANT_CLOSED: 'RESTAURANT_CLOSED',
+  DISH_UNAVAILABLE: 'DISH_UNAVAILABLE',
+  OTHER_CITY: 'OTHER_CITY',
+  CART_CONFLICT: 'CART_CONFLICT',
+  CART_EMPTY: 'CART_EMPTY',
+  OVER_LIMIT: 'OVER_LIMIT',
+  TOO_SLOW: 'TOO_SLOW',
+  CONFIRMATION_REQUIRED: 'CONFIRMATION_REQUIRED',
+  CONFIRMATION_INVALID: 'CONFIRMATION_INVALID',
+  CONFIRMATION_EXPIRED: 'CONFIRMATION_EXPIRED',
+  CONFIRMATION_STALE: 'CONFIRMATION_STALE',
+  SECOND_APPROVAL_REQUIRED: 'SECOND_APPROVAL_REQUIRED',
+  NOT_CANCELLABLE: 'NOT_CANCELLABLE',
+  ORDER_MOVED_ON: 'ORDER_MOVED_ON',
+  NOT_READY: 'NOT_READY',
+  ALREADY_DONE: 'ALREADY_DONE',
+  OFFER_GONE: 'OFFER_GONE',
+  WRONG_CODE: 'WRONG_CODE',
+  EMAIL_TAKEN: 'EMAIL_TAKEN',
+  BAD_CREDENTIALS: 'BAD_CREDENTIALS',
+  INVITE_INVALID: 'INVITE_INVALID',
+  INVITE_EXPIRED: 'INVITE_EXPIRED',
+  NOT_A_MEMBER: 'NOT_A_MEMBER',
+  GROUP_LOCKED: 'GROUP_LOCKED',
+  RATE_LIMITED: 'RATE_LIMITED',
+  INTERNAL: 'INTERNAL',
+  /** Made by the website: Twiggy's server didn't answer at all. */
+  UNAVAILABLE: 'UNAVAILABLE',
+} as const;
+export type ErrorCode = (typeof ErrorCode)[keyof typeof ErrorCode];
+
+export class TwiggyError extends Error {
+  constructor(
+    public readonly code: ErrorCode,
+    message: string,
+    public readonly hint?: string,
+  ) {
+    super(message);
+    this.name = 'TwiggyError';
+  }
+}
+
+export function isTwiggyError(e: unknown): e is TwiggyError {
+  return e instanceof TwiggyError;
+}

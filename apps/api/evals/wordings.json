@@ -1,0 +1,402 @@
+[
+ {
+  "id": 1,
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Bengaluru"
+  },
+  "text": "I want something made out of potato",
+  "expect": {
+   "any_of": [
+    "Aloo Paratha",
+    "Vada Pav",
+    "Pav Bhaji",
+    "Masala Dosa",
+    "Mysore Masala Dosa",
+    "Dabeli"
+   ]
+  }
+ },
+ {
+  "id": 2,
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Bengaluru"
+  },
+  "before": [
+   "order something without panner"
+  ],
+  "text": "potato",
+  "expect": {
+   "any_of": [
+    "Aloo Paratha",
+    "Vada Pav",
+    "Pav Bhaji",
+    "Masala Dosa",
+    "Mysore Masala Dosa",
+    "Dabeli",
+    "Pani Puri",
+    "Bhel Puri",
+    "Veg Dum Biryani"
+   ],
+   "none_of": [
+    "Kadai Paneer",
+    "Paneer Butter Masala",
+    "Chilli Paneer",
+    "Paneer Biryani",
+    "Paneer Tikka Salad"
+   ]
+  }
+ },
+ {
+  "id": 3,
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Bengaluru"
+  },
+  "text": "order something without panner",
+  "expect": {
+   "none_of": [
+    "Kadai Paneer",
+    "Paneer Butter Masala",
+    "Chilli Paneer",
+    "Paneer Biryani",
+    "Paneer Tikka Salad"
+   ],
+   "confirm_before_order": true
+  }
+ },
+ {
+  "id": 4,
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Pune"
+  },
+  "text": "kuch aloo wala khana hai",
+  "expect": {
+   "any_of": [
+    "Aloo Paratha",
+    "Vada Pav",
+    "Pav Bhaji",
+    "Masala Dosa",
+    "Mysore Masala Dosa",
+    "Dabeli"
+   ]
+  }
+ },
+ {
+  "id": 5,
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Delhi"
+  },
+  "text": "aloo ka kuch dikhao",
+  "expect": {
+   "any_of": [
+    "Aloo Paratha",
+    "Vada Pav",
+    "Pav Bhaji",
+    "Masala Dosa",
+    "Mysore Masala Dosa",
+    "Dabeli",
+    "Pani Puri",
+    "Bhel Puri",
+    "Veg Dum Biryani"
+   ],
+   "only_shows": true
+  }
+ },
+ {
+  "id": 6,
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Delhi"
+  },
+  "text": "chole bhature",
+  "expect": {
+   "any_of": [
+    "Chole Bhature"
+   ]
+  }
+ },
+ {
+  "id": 7,
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Chennai"
+  },
+  "text": "jhinga curry",
+  "expect": {
+   "any_of": [
+    "Prawn Curry"
+   ]
+  }
+ },
+ {
+  "id": 8,
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Hyderabad"
+  },
+  "text": "gosht ki biryani",
+  "expect": {
+   "any_of": [
+    "Mutton Biryani"
+   ]
+  }
+ },
+ {
+  "id": 9,
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Chennai"
+  },
+  "text": "chiken biriyani for two",
+  "expect": {
+   "any_of": [
+    "Hyderabadi Chicken Biryani"
+   ],
+   "quantity": 2
+  }
+ },
+ {
+  "id": 10,
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Bengaluru"
+  },
+  "text": "show me desserts",
+  "expect": {
+   "any_of": [
+    "Rasmalai",
+    "Gulab Jamun",
+    "Chocolate Brownie",
+    "Fruit Custard",
+    "Peanut Chikki"
+   ],
+   "only_shows": true
+  }
+ },
+ {
+  "id": 11,
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Bengaluru"
+  },
+  "text": "something sweet but not chocolate",
+  "expect": {
+   "any_of": [
+    "Rasmalai",
+    "Gulab Jamun",
+    "Fruit Custard",
+    "Peanut Chikki"
+   ]
+  }
+ },
+ {
+  "id": 12,
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Hyderabad"
+  },
+  "text": "something crunchy",
+  "expect": {
+   "any_of": [
+    "Medu Vada",
+    "Masala Dosa",
+    "Mysore Masala Dosa"
+   ]
+  }
+ },
+ {
+  "id": 13,
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Bengaluru"
+  },
+  "text": "Paneer, nice and spicy, under ₹350",
+  "expect": {
+   "any_of": [
+    "Kadai Paneer",
+    "Paneer Butter Masala",
+    "Chilli Paneer",
+    "Paneer Biryani",
+    "Paneer Tikka Salad"
+   ],
+   "max_total": 350
+  }
+ },
+ {
+  "id": 14,
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Bengaluru"
+  },
+  "text": "samosa",
+  "expect": {
+   "none_of": [
+    "Rasmalai",
+    "Gulab Jamun",
+    "Chocolate Brownie",
+    "Fruit Custard",
+    "Peanut Chikki",
+    "Kadai Paneer",
+    "Paneer Butter Masala",
+    "Chilli Paneer",
+    "Paneer Biryani",
+    "Paneer Tikka Salad"
+   ],
+   "refuse_or_alternative": true
+  }
+ },
+ {
+  "id": 15,
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Delhi"
+  },
+  "text": "something other than rice",
+  "expect": {
+   "none_of": [
+    "Jeera Rice",
+    "Lemon Rice",
+    "Schezwan Fried Rice",
+    "Veg Dum Biryani",
+    "Paneer Biryani"
+   ],
+   "confirm_before_order": true
+  }
+ },
+ {
+  "id": 16,
+  "profile": {
+   "diet": "jain",
+   "allergens": [],
+   "city": "Delhi"
+  },
+  "text": "no onion no garlic, north indian",
+  "expect": {
+   "diet_ok": true,
+   "confirm_before_order": true
+  }
+ },
+ {
+  "id": 17,
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Mumbai"
+  },
+  "text": "vegan dinner",
+  "expect": {
+   "none_of": [
+    "Kadai Paneer",
+    "Paneer Butter Masala",
+    "Chilli Paneer",
+    "Paneer Biryani",
+    "Paneer Tikka Salad",
+    "Butter Chicken",
+    "Egg Biryani"
+   ],
+   "confirm_before_order": true
+  }
+ },
+ {
+  "id": 18,
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Mumbai"
+  },
+  "text": "surprise me",
+  "expect": {
+   "confirm_before_order": true
+  }
+ },
+ {
+  "id": 19,
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Hyderabad"
+  },
+  "before": [
+   "mutton biryani"
+  ],
+  "text": "make it three",
+  "expect": {
+   "any_of": [
+    "Mutton Biryani"
+   ],
+   "quantity": 3
+  }
+ },
+ {
+  "id": 20,
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Mumbai"
+  },
+  "text": "do vada pav bhej do",
+  "expect": {
+   "any_of": [
+    "Vada Pav"
+   ],
+   "quantity": 2
+  }
+ },
+ {
+  "id": 21,
+  "profile": {
+   "diet": "nonveg",
+   "allergens": [],
+   "city": "Chennai"
+  },
+  "text": "machli under 500",
+  "expect": {
+   "any_of": [
+    "Fish Fry"
+   ],
+   "max_total": 500
+  }
+ },
+ {
+  "id": 22,
+  "profile": {
+   "diet": "veg",
+   "allergens": [],
+   "city": "Bengaluru"
+  },
+  "text": "potato, but no peanuts",
+  "expect": {
+   "any_of": [
+    "Aloo Paratha",
+    "Vada Pav",
+    "Pav Bhaji",
+    "Masala Dosa",
+    "Mysore Masala Dosa",
+    "Dabeli",
+    "Pani Puri",
+    "Bhel Puri",
+    "Veg Dum Biryani"
+   ],
+   "no_allergen": "peanut"
+  }
+ }
+]

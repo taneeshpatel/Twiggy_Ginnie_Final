@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+dist
+coverage
+*.tsbuildinfo
+.env
+.env.local
+test-results
+playwright-report
+.DS_Store
+.venv
+__pycache__
+.pytest_cache
+.data
+.vercel

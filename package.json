@@ -1,0 +1,12 @@
+{
+  "name": "twiggy-genie",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev": "pnpm --filter @twiggy/genie dev",
+    "build": "pnpm --filter @twiggy/genie build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint"
+  }
+}
