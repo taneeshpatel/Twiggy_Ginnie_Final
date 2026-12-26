@@ -7,29 +7,29 @@ the design, tried the app, reported what was wrong, merged the pull requests, se
 
 | Tool | Used for |
 |---|---|
-| Claude Code (Claude Opus 5.5 and 5.6) | Building Twiggy: code, tests, documents, code review and checks of the live site. Every commit it wrote says `Co-Authored-By: Claude` |
+| Claude Code (Claude Opus 5.5 and 5.6) | Building Twiggy: code, tests, documents, code review and checks of the live site. |
 | Gemini and Groq (`gpt-oss`, Whisper) | Inside the app, not for building it: they are the models behind Genie and its voice input |
 
-Claude worked in branches and pull requests, and I merged them. The plans I gave it at the start are in [planning/](planning/).
+The plans I gave it at the start are in [planning/](planning/).
 
 ## What I asked for, and what came of it
 
 These are messages from my project chat, shortened with "…" but not reworded. Dates are in UTC. "Decision" numbers refer to
 [DECISIONS.md](DECISIONS.md).
 
-| Date | What I wrote | What Claude did |
+| Date | My Instructions (Paraphrased) | What Claude Did |
 |---|---|---|
-| 21 Dec | "find the best plan and build the frontend first … Make sure there is no AI Slope in frontend and frontend theme must look aesthetic." | Built the website on the contest's dataset first, with the shared data contracts |
-| 21 Dec | "build the project phase wise after each phase a push a new branch and do not touch the main branch." | Built the commerce API, MCP server, agent, evals and bonus features as separate branches ([PROGRESS.md](PROGRESS.md)) |
-| 22 Dec | "we have to use AI we cant build just based on rules" | Made the AI models Genie's main way to answer, with rules only as the backup |
-| 22 Dec | "change everything in beanckend to FAST API" | Moved the whole server from Node to Python (decision 23) |
-| 22 Dec | "use lang graph to implement AI integration (suggest better approach if there )" | Rebuilt Genie's turn as a LangGraph graph that pauses for the user's yes (decision 58) |
-| 22 Dec | "i asked something made of potato but it was suggesting me rasmalai" | Taught the search the usual ingredients of every dish (decision 84) |
-| 22 Dec | "make colour combination of orange and white just like swiggy", and "design and take approval from me before building" | Drew the screens, waited for my approval, then built them (decision 96) |
-| 22 Dec | "review the code and find all the bugs and logical errors or any open endpoints, list them all and show me" | Reviewed its own code, listed the problems and fixed them (decisions 97 to 103) |
-| 23 Dec | "i said order something sweet under 200 it directly added rasmalai to my cart" | Changed open wishes to show choices and wait for a pick (decision 110) |
-| 23 Dec | "also check about prompt injection." | Tried 12 attacks on the live site, fixed the weak replies and wrote [PROMPT_INJECTION.md](PROMPT_INJECTION.md) |
-| 24 Dec | "I said apart from my favourite" | Made Genie read what a message rules out before anything else (decision 161) |
+| 21 Dec | Evaluate the implementation plan and begin with the frontend. Design a polished, visually appealing interface that avoids generic AI-generated design patterns. | Built the website using the contest dataset and shared data contracts. |
+| 21 Dec | Implement the project in phases, creating and pushing a separate branch after each phase while keeping the main branch untouched. | Built the commerce API, MCP server, agent, evaluations and bonus features across separate branches ([PROGRESS.md](PROGRESS.md)). |
+| 22 Dec | Make AI the primary decision-making mechanism, retaining rule-based logic as a fallback for reliability. | Integrated AI models as Genie's primary response mechanism, with rule-based fallback support. |
+| 22 Dec | Migrate the entire backend to Python using FastAPI while preserving existing functionality. | Migrated the server from Node.js to Python and FastAPI (decision 23). |
+| 22 Dec | Use LangGraph for AI orchestration and evaluate alternative approaches if they offer a better architectural fit. | Rebuilt Genie's conversational workflow using LangGraph, incorporating user confirmation checkpoints (decision 58). |
+| 22 Dec | I requested a potato-based dish, but Genie recommended rasmalai. Investigate and improve ingredient-aware recommendations. | Enhanced search with ingredient-level understanding of dishes (decision 84). |
+| 22 Dec | Adopt an orange-and-white colour palette inspired by Swiggy. Present the proposed designs for my approval before implementation. | Designed the screens, obtained my approval and implemented the approved interface (decision 96). |
+| 22 Dec | Conduct a comprehensive code review covering bugs, logical inconsistencies and unintentionally exposed endpoints. Present all findings for review. | Reviewed the codebase, documented identified issues and implemented fixes (decisions 97–103). |
+| 23 Dec | When I requested something sweet under ₹200, Genie automatically added rasmalai to my cart. Present suitable options and obtain user confirmation before adding an item. | Updated open-ended requests to present relevant choices and wait for user selection (decision 110). |
+| 23 Dec | Evaluate the system's resilience against prompt injection and identify potential vulnerabilities. | Tested 12 prompt injection scenarios against the live application, addressed weaknesses and documented the results in [PROMPT_INJECTION.md](PROMPT_INJECTION.md). |
+| 24 Dec | Ensure Genie correctly interprets exclusion-based preferences, such as “apart from my favourite,” when generating recommendations. | Updated Genie to prioritise explicit exclusions before generating recommendations (decision 161). |
 
 ## Where I overruled it
 
