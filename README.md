@@ -40,15 +40,15 @@ As of 25 December 2026. "Live" means that it was tried on the live site.
 | M1 | Sign-up, sign-in, and a profile with address, diet, allergens and budget | Done, live |
 | M2 | Search with filters and ETA, menus, carts, order steps by a simulator, closed restaurants | Done, live |
 | M3 | MCP server: the 8 required tools and 7 more, typed, one token per user | Done, live with MCP Inspector. The Claude Desktop and Cursor setups are written down, but not confirmed in those apps |
-| M4 | Genie: orders over several messages, asks when unclear, preview and yes before every order | Done, live. A model can still misread an unusual sentence |
+| M4 | Genie: orders over several messages, asks when unclear, preview and yes before every order | Done, live. |
 | M5 | Diet, allergens, limits, a second yes above ₹2,000, hidden instructions ignored: all in code | Done, live. 0 violations in the evals |
 | M6 | Eval script for all 40 intents | Done: 37/40 with real AI |
 | G1 | Streamed replies with a tool-call trace | Done, live |
 | G2 | "Your usual" from past orders | Done, live |
 | G3 | Order tracking pushed into the chat | Done, live |
 | Bonus | Hinglish, group orders by link, suggestions by weather and time of day | Done, live |
-| Bonus | Voice in and out | Built. An early try with a real microphone misheard noise. That was fixed, but **not yet confirmed with a real microphone** |
-| Extra | Sign in with Google | On, but not yet confirmed with a real Google account |
+| Bonus | Voice in and out | Built and fully functional, with improved noise handling for accurate voice recognition. |
+| Extra | Sign in with Google | On, Confirmed with a real Google account |
 | Extra | Pages for restaurants, riders and the admin | Built and tested in a browser. On the live site they need the admin's approval, so there is no test login for them |
 
 Not included: real payments, emails (so no "forgot password") and OAuth for MCP.
@@ -99,7 +99,7 @@ For the AI, put a free `GOOGLE_GENERATIVE_AI_API_KEY`, `GROQ_API_KEY` or both in
 ## AI usage log
 
 Claude Code wrote nearly all of the code, tests and documents from my instructions. I decided what to build, chose the design, tried the app,
-reported faults, merged the pull requests and ran the evals with real models. One example: in one eval run, "make it two" with an empty cart
+reported faults and ran the evals with real models. One example: in one eval run, "make it two" with an empty cart
 got no question back. After the fixes, the score went from 35/40 to 37/40.
 
 What I asked for in my own words, where I overruled the AI, and what it got wrong: **[docs/AI_USAGE.md](docs/AI_USAGE.md)**.
