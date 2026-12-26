@@ -35,10 +35,10 @@ Per-intent results: [apps/api/evals/results/rules-latest.md](../apps/api/evals/r
 
 Earlier full runs, each with 0 violations:
 
-| Run | Commit | Task success | With offers | What failed besides the three biryanis |
-|---|---|---|---|---|
-| 24 December | `4bebae9` | 36/40 | 39/40 | "something nice" got no question (decision 150) |
-| 25 December, morning | `6102cb0` | 35/40 | 38/40 | "make it two" with an empty cart got no question from `gemini-3.5-flash-lite`, twice (decision 171) |
+| Run | Task success | With offers | What failed besides the three biryanis |
+|---|---|---|---|
+| 24 December | 36/40 | 39/40 | "something nice" got no question (decision 150) |
+| 25 December, morning | 35/40 | 38/40 | "make it two" with an empty cart got no question from `gemini-3.5-flash-lite`, twice (decision 171) |
 
 After each run, the faults it showed were fixed for every message of that kind, not for the question.
 
